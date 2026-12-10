@@ -115,7 +115,7 @@ test('pickBestBinary chooses newest version and flags PATH shadowing by older Ho
   assert.equal(result.pathShadowedBy.path, '/opt/homebrew/bin/opencode');
 });
 
-test('all 4 SKILL.md files exist with valid YAML frontmatter', () => {
+test('all 4 SKILL.md files exist with valid YAML frontmatter (no unquoted colon-space)', () => {
   const skills = [
     'antigravity-everywhere',
     'google-ai-ultra-pilot',
@@ -126,6 +126,13 @@ test('all 4 SKILL.md files exist with valid YAML frontmatter', () => {
     const file = path.join(REPO_ROOT, 'skills', name, 'SKILL.md');
     assert.ok(fs.existsSync(file), `missing ${file}`);
     const content = fs.readFileSync(file, 'utf8');
-    assert.match(content, /^---\nname:\s*.+\ndescription:\s*.+\n---/m);
+    const fm = content.match(/^---\n([\s\S]*?)\n---/m);
+    assert.ok(fm, `missing frontmatter in ${name}`);
+    const descLine = fm[1].split('\n').find((l) => l.startsWith('description:'));
+    assert.ok(descLine, `missing description in ${name}`);
+    const rawVal = descLine.slice('description:'.length).trim();
+    if (!rawVal.startsWith('"') && !rawVal.startsWith("'")) {
+      assert.ok(!rawVal.includes(': '), `unquoted ": " in ${name} description will fail strict YAML parsers`);
+    }
   }
 });

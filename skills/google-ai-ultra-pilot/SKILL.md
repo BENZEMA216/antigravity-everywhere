@@ -1,6 +1,6 @@
 ---
 name: google-ai-ultra-pilot
-description: Install, upgrade, authenticate, and troubleshoot the official Google AI Ultra 30-day third-party coding agent pilot (2026-12-09 to 2027-01-09) across all 7 eligible apps: OpenCode, OpenClaw, Pi, omp, fx, Amp, and Hermes Agent.
+description: "Install, upgrade, authenticate, and troubleshoot the official Google AI Ultra 30-day third-party coding agent pilot (2026-12-09 to 2027-01-09) across all 7 eligible apps: OpenCode, OpenClaw, Pi, omp, fx, Amp, and Hermes Agent."
 ---
 
 # Google AI Ultra · 7 Eligible Third-Party Coding Agents
