@@ -1,0 +1,29 @@
+{
+  "name": "antigravity-everywhere",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One-command skill collection & zero-dependency setup CLI to install, authenticate, and verify Google Antigravity (ACP / CLI headless) and the official Google AI Ultra 30-day pilot across all supported third-party coding agents.",
+  "bin": {
+    "agy-everywhere": "./scripts/agy-everywhere.mjs"
+  },
+  "scripts": {
+    "doctor": "node ./scripts/agy-everywhere.mjs doctor",
+    "test": "node --test ./tests/*.test.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "google-ai-ultra",
+    "gemini-4",
+    "agent-skills",
+    "acp",
+    "opencode",
+    "openclaw",
+    "pi",
+    "omp",
+    "fx",
+    "amp",
+    "hermes-agent"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-everywhere",
+  "displayName": "Antigravity Everywhere · Multi-Agent Setup Skills",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "description": "One-command skill collection and zero-dependency CLI to install, sign in, configure ACP, and verify Google Antigravity and the official Google AI Ultra pilot across OpenCode, OpenClaw, Pi, omp, fx, Amp, Hermes Agent, Zed, JetBrains, VS Code, Xcode, and T3 Code.",
+  "author": {
+    "name": "BENZEMA216"
+  },
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "google-ai-ultra",
+    "gemini-4",
+    "acp",
+    "skills",
+    "opencode",
+    "openclaw",
+    "pi",
+    "omp",
+    "fx",
+    "amp",
+    "hermes-agent"
+  ],
+  "suggestedPrompts": [
+    "Run antigravity-everywhere doctor to check my Antigravity and Google AI Ultra pilot readiness",
+    "Install and sign in OpenCode with my personal Google AI Ultra plan",
+    "Configure Antigravity ACP for Zed, JetBrains, and VS Code"
+  ]
+}
