@@ -2,6 +2,8 @@
 
 One-command Agent Skills collection and zero-dependency setup CLI (`agy-everywhere.mjs`) to install, authenticate, configure, and verify **Google Antigravity** and the official **Google AI Ultra 30-day third-party coding agent pilot** across every officially supported agent and IDE.
 
+![Google AI Ultra & Antigravity 7-Agent + ACP Cheat Sheet](./assets/cheat-sheet.png)
+
 ## Two Official Compliant Tracks (No TOS-Violating OAuth Bridges)
 
 Google separates third-party coding agent access into distinct, officially supported tracks that do **not** share credentials or quotas:
