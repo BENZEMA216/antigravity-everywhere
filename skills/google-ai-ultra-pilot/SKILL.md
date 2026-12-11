@@ -58,13 +58,21 @@ All four models share one monthly third-party pilot allowance:
 - **Verify**: `openclaw models list --provider google`
 
 ### 3. Pi (`pi.dev`, Earendil)
+- **Prerequisite**: Requires **Node.js >= 22.19.0**.
 - **Install / Update**:
   ```bash
+  # Interactive official installer (prompts y to install and Y/n to launch):
   curl -fsSL https://pi.dev/install.sh -o /tmp/pi-install.sh && sh /tmp/pi-install.sh
-  # or npm: npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+  # Non-interactive / scripted install (recommended for automation):
+  npm install -g --ignore-scripts @earendil-works/pi-coding-agent
   # Windows PowerShell: irm https://pi.dev/install.ps1 | iex
   ```
-- **Sign in**: Launch `pi` in your project directory, run `/login`, choose **Google AI Ultra plan**, approve in browser, then choose model via `/model`.
+- **Sign in (direct CLI command)**:
+  ```bash
+  pi auth login google-ai-ultra
+  # Or launch `pi` and run `/login` -> Google AI Ultra plan
+  ```
+- **Verify**: `pi auth check --provider google-ai-ultra --json`
 
 ### 4. omp / Oh-My-Pi (`stencil.so`, Stencil Labs)
 - **Minimum Version**: `v19.4.10+` (`v19.4.11+` also supports importing Antigravity CLI sessions via `omp --from-agy` or `/resume @agy`)

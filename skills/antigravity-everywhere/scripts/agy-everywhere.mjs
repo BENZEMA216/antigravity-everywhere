@@ -105,13 +105,13 @@ export const REGISTRY = {
       unixShell: 'sh',
       npmFallback: 'npm install -g --ignore-scripts @earendil-works/pi-coding-agent',
       windowsCmd: 'irm https://pi.dev/install.ps1 | iex',
+      notes: 'Requires Node.js >= 22.19.0. Official shell script prompts interactively; for non-interactive installs use: npm install -g --ignore-scripts @earendil-works/pi-coding-agent',
     },
     login: {
-      command: ['pi'],
-      display: 'pi  -> inside TUI run: /login  (select Google AI Ultra plan, then /model)',
+      command: ['pi', 'auth', 'login', 'google-ai-ultra'],
+      display: 'pi auth login google-ai-ultra  (or inside TUI: /login -> Google AI Ultra plan)',
       consentApp: 'Pi',
-      interactiveGuideOnly: true,
-      notes: 'Run /login inside Pi TUI and pick Google AI Ultra plan. Confirm consent screen shows Pi, never Antigravity.',
+      notes: 'Verify readiness anytime with `pi auth check --provider google-ai-ultra --json`. Confirm consent screen shows Pi, never Antigravity.',
     },
     docsUrl: 'https://pi.dev',
   },
@@ -853,6 +853,13 @@ function cmdVerify(target) {
   if (entry.minVersion && ver?.parsed && compareSemver(ver.parsed, entry.minVersion) < 0) {
     console.error(`  FAIL: version ${ver.parsed.raw} is older than required ${entry.minVersion} for Google AI Ultra pilot.`);
     return 1;
+  }
+
+  if (id === 'pi') {
+    const chk = spawnSync(binPath, ['auth', 'check', '--provider', 'google-ai-ultra', '--json'], { encoding: 'utf8', timeout: 10000 });
+    const raw = (chk.stdout || chk.stderr || '').trim();
+    console.log(`  Pi Auth Check: ${raw}`);
+    return chk.status === 0 ? 0 : 1;
   }
 
   if (id === 'opencode') {
